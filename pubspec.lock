@@ -10,7 +10,7 @@ packages:
     source: hosted
     version: "93.0.0"
   add_to_cart_animation:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: add_to_cart_animation
       sha256: f4b3d1097fb3e44da960023594b32c249802fd6acf68a32405b7e85222d0f220
@@ -26,7 +26,7 @@ packages:
     source: hosted
     version: "10.0.1"
   animate_do:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: animate_do
       sha256: ddc9bde27df897088e02553f0aec44c614595de01fe357ffb257ecaf7d40c8fa
@@ -58,7 +58,7 @@ packages:
     source: hosted
     version: "2.1.2"
   card_swiper:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: card_swiper
       sha256: "21e52a144decbf0054e7cfed8bbe46fc89635e6c86b767eaccfe7d5aeba32528"
@@ -122,7 +122,7 @@ packages:
     source: hosted
     version: "3.0.7"
   dio:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: dio
       sha256: aff32c08f92787a557dd5c0145ac91536481831a01b4648136373cddb0e64f8c
@@ -159,7 +159,7 @@ packages:
     source: sdk
     version: "0.0.0"
   flutter_dotenv:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: flutter_dotenv
       sha256: d41da11fb497314fbf89811ec30af02d1d898b47980a129f0a8c0a1720460ba2
@@ -175,7 +175,7 @@ packages:
     source: hosted
     version: "6.0.0"
   flutter_riverpod:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: flutter_riverpod
       sha256: "4e166be88e1dbbaa34a280bdb744aeae73b7ef25fdf8db7a3bb776760a3648e2"
@@ -209,7 +209,7 @@ packages:
     source: hosted
     version: "2.1.3"
   go_router:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: go_router
       sha256: "5922b2861e2235a3504896f0d6fa07d84141b480cf52eecd2f42cd25585a9e8a"
@@ -662,7 +662,7 @@ packages:
     source: hosted
     version: "3.1.3"
   youtube_player_flutter:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: youtube_player_flutter
       sha256: "471cde5422cbe476aa375fa38e4a9c19365e13298d02d25b76f5857a8885415c"

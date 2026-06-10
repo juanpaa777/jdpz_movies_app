@@ -8,7 +8,6 @@ class MoviesSlidesshow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return movies.isEmpty
         ? SizedBox(
             height: 200,

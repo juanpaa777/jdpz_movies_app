@@ -1,0 +1,77 @@
+import 'package:dio/dio.dart';
+import 'package:jdpz_movies_app/config/config.dart';
+import 'package:jdpz_movies_app/domain/datasources/movies_datasource.dart';
+import 'package:jdpz_movies_app/domain/entities/movie.dart';
+import 'package:jdpz_movies_app/infrastructure/mappers/movie_mapper.dart';
+import 'package:jdpz_movies_app/infrastructure/moviedb/moviedb_responce.dart';
+
+class MovieDbDatasourceImpl extends MoviesDatasource {
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: Environment.apiUrl,
+      queryParameters: {
+        'api_key': Environment.themeMovieKey,
+        'language': Environment.language,
+      },
+    ),
+  );
+
+  @override
+  Future<List<Movie>> getNowPlaying({int page = 1}) async {
+    final response = await dio.get(
+      '/movie/now_playing',
+      queryParameters: {'page': page},
+    );
+    final MovieDbResponse movieDbResponse = MovieDbResponse.fromJson(
+      response.data,
+    );
+
+    final List<Movie> movies = movieDbResponse.results
+        .map((movieDb) => MovieMapper.movieDbToEntity(movieDb))
+        .toList();
+
+    return movies;
+  }
+
+  @override
+  Future<Movie> getMovieById(String id) {
+    // TODO: implement getMovieById
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<List<Movie>> getPopular({int page = 1}) {
+    // TODO: implement getPopular
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<List<Movie>> getSimilarMovies(String movieId) {
+    // TODO: implement getSimilarMovies
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<List<Movie>> getTopRated({int page = 1}) {
+    // TODO: implement getTopRated
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<List<Movie>> getUpcomming({int page = 1}) {
+    // TODO: implement getUpcomming
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<List<Movie>> getYoutubeVideosById(String movieId) {
+    // TODO: implement getYoutubeVideosById
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<List<Movie>> searchMovies(String query) {
+    // TODO: implement searchMovies
+    throw UnimplementedError();
+  }
+}
