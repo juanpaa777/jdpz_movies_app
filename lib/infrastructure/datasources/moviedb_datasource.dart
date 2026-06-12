@@ -3,7 +3,7 @@ import 'package:jdpz_movies_app/config/config.dart';
 import 'package:jdpz_movies_app/domain/datasources/movies_datasource.dart';
 import 'package:jdpz_movies_app/domain/entities/movie.dart';
 import 'package:jdpz_movies_app/infrastructure/mappers/movie_mapper.dart';
-import 'package:jdpz_movies_app/infrastructure/moviedb/moviedb_responce.dart';
+import 'package:jdpz_movies_app/infrastructure/models/moviedb/moviedb_responce.dart';
 
 class MovieDbDatasourceImpl extends MoviesDatasource {
   final dio = Dio(

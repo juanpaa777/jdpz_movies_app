@@ -36,10 +36,12 @@ class _HomeViewState extends ConsumerState<HomeView> {
           delegate: SliverChildBuilderDelegate((context, index) {
             return Column(
               children: [
-                MoviesSlidesshow(movies: []),
-                Text('data'),
-                Text('data'),
-                Text('data'),
+                MoviesSlidesshow(movies: nowPlayingMovies),
+                MovieHorizontalListview(
+                  movies: nowPlayingMovies,
+                  title: 'En Cines',
+                  subTitle: 'A partir de',
+                ),
               ],
             );
           }, childCount: 1),

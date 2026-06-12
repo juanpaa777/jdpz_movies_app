@@ -1,5 +1,5 @@
 import 'package:jdpz_movies_app/domain/entities/movie.dart';
-import 'package:jdpz_movies_app/infrastructure/moviedb/moviedb_responce.dart';
+import 'package:jdpz_movies_app/infrastructure/models/moviedb/moviedb_responce.dart';
 
 class MovieMapper {
   static Movie movieDbToEntity(MovieDb movieDb) => Movie(
