@@ -89,7 +89,9 @@ class MovieDb {
 
   factory MovieDb.fromJson(Map<String, dynamic> json) => MovieDb(
     adult: json["adult"],
-    backdropPath: json["backdrop_path"],
+    backdropPath:
+        json["backdrop_path"] ??
+        "https://tse3.mm.bing.net/th/id/OIP.4XNWiHfMEzav9hVuX6A2OQAAAA?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3",
     genreIds: List<String>.from(json["genre_ids"].map((x) => x.toString())),
     id: json["id"],
     title: json["title"],

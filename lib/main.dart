@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jdpz_movies_app/config/router/app_router.dart';
 import 'package:jdpz_movies_app/config/theme/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jdpz_movies_app/presentation/screens/screens.dart';
@@ -15,10 +16,10 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: AppTheme().getTheme(),
-      home: HomeScreen(),
+      routerConfig: appRouter,
     );
   }
 }
