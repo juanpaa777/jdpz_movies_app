@@ -88,23 +88,29 @@ class MovieDb {
   });
 
   factory MovieDb.fromJson(Map<String, dynamic> json) => MovieDb(
-    adult: json["adult"],
+    adult: json["adult"] ?? false,
     backdropPath:
         json["backdrop_path"] ??
         "https://tse3.mm.bing.net/th/id/OIP.4XNWiHfMEzav9hVuX6A2OQAAAA?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3",
-    genreIds: List<String>.from(json["genre_ids"].map((x) => x.toString())),
+    genreIds: json["genre_ids"] != null
+        ? List<String>.from(json["genre_ids"].map((x) => x.toString()))
+        : json["genres"] != null
+            ? List<String>.from(json["genres"].map((x) => x["name"].toString()))
+            : [],
     id: json["id"],
-    title: json["title"],
-    originalLanguage: json["original_language"],
-    originalTitle: json["original_title"],
-    overview: json["overview"],
-    popularity: json["popularity"]?.toDouble(),
-    posterPath: json["poster_path"],
-    releaseDate: DateTime.parse(json["release_date"]),
-    softcore: json["softcore"],
-    video: json["video"],
-    voteAverage: json["vote_average"]?.toDouble(),
-    voteCount: json["vote_count"],
+    title: json["title"] ?? "",
+    originalLanguage: json["original_language"] ?? "",
+    originalTitle: json["original_title"] ?? "",
+    overview: json["overview"] ?? "",
+    popularity: json["popularity"]?.toDouble() ?? 0.0,
+    posterPath: json["poster_path"] ?? "",
+    releaseDate: json["release_date"] != null && json["release_date"].toString().isNotEmpty
+        ? DateTime.parse(json["release_date"])
+        : DateTime.now(),
+    softcore: json["softcore"] ?? false,
+    video: json["video"] ?? false,
+    voteAverage: json["vote_average"]?.toDouble() ?? 0.0,
+    voteCount: json["vote_count"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {

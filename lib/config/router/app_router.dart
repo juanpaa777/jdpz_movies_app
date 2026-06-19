@@ -8,7 +8,7 @@ final appRouter = GoRouter(
       path: '/home/:page',
       builder: (context, state) {
         final pageIndex = int.parse(state.pathParameters['page'] ?? '0');
-        return HomeScreen();
+        return const HomeScreen();
       },
       routes: [
         GoRoute(
@@ -18,8 +18,8 @@ final appRouter = GoRouter(
             final movieId = state.pathParameters['id'] ?? 'no-id';
             return MovieScreen(movieId: movieId);
           },
-        )
-      ]
+        ),
+      ],
     ),
   ],
 );

@@ -22,4 +22,26 @@ class MovieMapper {
     voteAverage: movieDb.voteAverage,
     voteCount: movieDb.voteCount,
   );
+  static Movie movieDbDetailToEntity(MovieDb movieDbDetailResponse) => Movie(
+    adult: movieDbDetailResponse.adult,
+    backdropPath: (movieDbDetailResponse.backdropPath != '')
+        ? 'https://image.tmdb.org/t/p/w500${movieDbDetailResponse.backdropPath}'
+        : 'https://sd.keepcalm-o-matic.com/i/no-movie-available-poster.png',
+    genreIds: movieDbDetailResponse.genreIds,
+    id: movieDbDetailResponse.id,
+    title: movieDbDetailResponse.title,
+    originalLanguage: movieDbDetailResponse.originalLanguage,
+    originalTitle: movieDbDetailResponse.originalTitle,
+    overview: movieDbDetailResponse.overview,
+    popularity: movieDbDetailResponse.popularity,
+    posterPath: (movieDbDetailResponse.posterPath != '')
+        ? 'https://image.tmdb.org/t/p/w500${movieDbDetailResponse.posterPath}'
+        : 'https://sd.keepcalm-o-matic.com/i/no-movie-available-poster.png',
+    releaseDate: movieDbDetailResponse.releaseDate,
+    video: movieDbDetailResponse.video,
+    voteAverage: movieDbDetailResponse.voteAverage,
+    voteCount: movieDbDetailResponse.voteCount,
+  );
+  
+  
 }
