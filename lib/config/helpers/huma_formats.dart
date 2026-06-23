@@ -5,7 +5,7 @@ class HumaFormats {
     return NumberFormat.compactCurrency(
       decimalDigits: decimals,
       symbol: '',
-      locale: '',
+      locale: 'en',
     ).format(number);
   }
 

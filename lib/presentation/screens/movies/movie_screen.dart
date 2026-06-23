@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jdpz_movies_app/config/helpers/huma_formats.dart';
 import 'package:jdpz_movies_app/domain/entities/movie.dart';
 import 'package:jdpz_movies_app/presentation/providers/movies/movie_info_provider.dart';
+import 'package:jdpz_movies_app/presentation/screens/movies/movie_raiting.dart';
+import 'package:jdpz_movies_app/presentation/widgets/movies/movie_genres.dart';
 
 class MovieScreen extends ConsumerStatefulWidget {
   static const name = 'movie-screen';
@@ -63,6 +65,7 @@ class _MovieDetails extends StatelessWidget {
         _TitleAndOverview(movie: movie),
 
         //todo generos de la pelicual
+        MovieGenres(movie: movie),
 
         //todo actores de la pelicula
 
@@ -104,6 +107,11 @@ class _TitleAndOverview extends StatelessWidget {
                       ? 'No hay descripcion'
                       : movie.overview,
                 ),
+
+                SizedBox(height: 10),
+
+                //raiting
+                MovieRaiting(voteAverage: movie.voteAverage),
                 Row(
                   children: [
                     Text(
@@ -172,12 +180,14 @@ class _CustomSliverAppBar extends StatelessWidget {
               colors: [Colors.black, Colors.transparent],
             ),
 
-            //fondo para la felcha acia atras
             _CustomGradiant(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               stops: [0.0, 0.3],
-              colors: [Colors.transparent],
+              colors: [
+                Colors.black54,
+                Colors.transparent,
+              ], // O los colores que prefieras
             ),
           ],
         ),

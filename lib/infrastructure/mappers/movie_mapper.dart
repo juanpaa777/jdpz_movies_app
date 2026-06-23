@@ -27,7 +27,7 @@ class MovieMapper {
     backdropPath: (movieDbDetailResponse.backdropPath != '')
         ? 'https://image.tmdb.org/t/p/w500${movieDbDetailResponse.backdropPath}'
         : 'https://sd.keepcalm-o-matic.com/i/no-movie-available-poster.png',
-    genreIds: movieDbDetailResponse.genreIds,
+    genreIds: movieDbDetailResponse.genreIds.map((e) => e).toList(),
     id: movieDbDetailResponse.id,
     title: movieDbDetailResponse.title,
     originalLanguage: movieDbDetailResponse.originalLanguage,
@@ -42,6 +42,4 @@ class MovieMapper {
     voteAverage: movieDbDetailResponse.voteAverage,
     voteCount: movieDbDetailResponse.voteCount,
   );
-  
-  
 }
