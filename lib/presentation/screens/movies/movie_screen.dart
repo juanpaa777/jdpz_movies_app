@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jdpz_movies_app/config/helpers/huma_formats.dart';
 import 'package:jdpz_movies_app/domain/entities/movie.dart';
+import 'package:jdpz_movies_app/presentation/providers/actors/actors_by_movie_provider.dart';
 import 'package:jdpz_movies_app/presentation/providers/movies/movie_info_provider.dart';
 import 'package:jdpz_movies_app/presentation/screens/movies/movie_raiting.dart';
+import 'package:jdpz_movies_app/presentation/widgets/actors/actors_by_movie.dart';
 import 'package:jdpz_movies_app/presentation/widgets/movies/movie_genres.dart';
 
 class MovieScreen extends ConsumerStatefulWidget {
@@ -22,6 +24,7 @@ class _MovieScreenState extends ConsumerState<MovieScreen> {
   void initState() {
     super.initState();
     ref.read(movieInfoProvider.notifier).loadMovie(widget.movieId);
+    ref.read(actorsByMovieProvider.notifier).loadActors(widget.movieId);
   }
 
   @override
@@ -68,6 +71,7 @@ class _MovieDetails extends StatelessWidget {
         MovieGenres(movie: movie),
 
         //todo actores de la pelicula
+        ActorsByMovie(movieId: movie.id.toString()),
 
         //todo trailers y videos
 
@@ -87,7 +91,7 @@ class _TitleAndOverview extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     final textStyles = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

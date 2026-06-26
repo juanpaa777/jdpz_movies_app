@@ -1,128 +1,239 @@
-class MovieDbDetailResponse {
-  final Dates dates;
-  final int page;
-  final List<MovieDb> results;
-  final int totalPages;
-  final int totalResults;
+class MovieDbDetail {
+    final bool adult;
+    final String backdropPath;
+    final BelongsToCollection belongsToCollection;
+    final int budget;
+    final List<Genre> genres;
+    final String homepage;
+    final int id;
+    final String imdbId;
+    final List<String> originCountry;
+    final String originalLanguage;
+    final String originalTitle;
+    final String overview;
+    final double popularity;
+    final String posterPath;
+    final List<ProductionCompany> productionCompanies;
+    final List<ProductionCountry> productionCountries;
+    final DateTime releaseDate;
+    final int revenue;
+    final int runtime;
+    final bool softcore;
+    final List<SpokenLanguage> spokenLanguages;
+    final String status;
+    final String tagline;
+    final String title;
+    final bool video;
+    final double voteAverage;
+    final int voteCount;
 
-  MovieDbDetailResponse({
-    required this.dates,
-    required this.page,
-    required this.results,
-    required this.totalPages,
-    required this.totalResults,
-  });
+    MovieDbDetail({
+        required this.adult,
+        required this.backdropPath,
+        required this.belongsToCollection,
+        required this.budget,
+        required this.genres,
+        required this.homepage,
+        required this.id,
+        required this.imdbId,
+        required this.originCountry,
+        required this.originalLanguage,
+        required this.originalTitle,
+        required this.overview,
+        required this.popularity,
+        required this.posterPath,
+        required this.productionCompanies,
+        required this.productionCountries,
+        required this.releaseDate,
+        required this.revenue,
+        required this.runtime,
+        required this.softcore,
+        required this.spokenLanguages,
+        required this.status,
+        required this.tagline,
+        required this.title,
+        required this.video,
+        required this.voteAverage,
+        required this.voteCount,
+    });
 
-  factory MovieDbDetailResponse.fromJson(Map<String, dynamic> json) =>
-      MovieDbDetailResponse(
-        dates: Dates.fromJson(json["dates"]),
-        page: json["page"],
-        results: List<MovieDb>.from(
-          json["results"].map((x) => MovieDb.fromJson(x)),
-        ),
-        totalPages: json["total_pages"],
-        totalResults: json["total_results"],
-      );
+    factory MovieDbDetail.fromJson(Map<String, dynamic> json) => MovieDbDetail(
+        adult: json["adult"],
+        backdropPath: json["backdrop_path"],
+        belongsToCollection: BelongsToCollection.fromJson(json["belongs_to_collection"]),
+        budget: json["budget"],
+        genres: List<Genre>.from(json["genres"].map((x) => Genre.fromJson(x))),
+        homepage: json["homepage"],
+        id: json["id"],
+        imdbId: json["imdb_id"],
+        originCountry: List<String>.from(json["origin_country"].map((x) => x)),
+        originalLanguage: json["original_language"],
+        originalTitle: json["original_title"],
+        overview: json["overview"],
+        popularity: json["popularity"]?.toDouble(),
+        posterPath: json["poster_path"],
+        productionCompanies: List<ProductionCompany>.from(json["production_companies"].map((x) => ProductionCompany.fromJson(x))),
+        productionCountries: List<ProductionCountry>.from(json["production_countries"].map((x) => ProductionCountry.fromJson(x))),
+        releaseDate: DateTime.parse(json["release_date"]),
+        revenue: json["revenue"],
+        runtime: json["runtime"],
+        softcore: json["softcore"],
+        spokenLanguages: List<SpokenLanguage>.from(json["spoken_languages"].map((x) => SpokenLanguage.fromJson(x))),
+        status: json["status"],
+        tagline: json["tagline"],
+        title: json["title"],
+        video: json["video"],
+        voteAverage: json["vote_average"]?.toDouble(),
+        voteCount: json["vote_count"],
+    );
 
-  Map<String, dynamic> toJson() => {
-    "dates": dates.toJson(),
-    "page": page,
-    "results": List<dynamic>.from(results.map((x) => x.toJson())),
-    "total_pages": totalPages,
-    "total_results": totalResults,
-  };
+    Map<String, dynamic> toJson() => {
+        "adult": adult,
+        "backdrop_path": backdropPath,
+        "belongs_to_collection": belongsToCollection.toJson(),
+        "budget": budget,
+        "genres": List<dynamic>.from(genres.map((x) => x.toJson())),
+        "homepage": homepage,
+        "id": id,
+        "imdb_id": imdbId,
+        "origin_country": List<dynamic>.from(originCountry.map((x) => x)),
+        "original_language": originalLanguage,
+        "original_title": originalTitle,
+        "overview": overview,
+        "popularity": popularity,
+        "poster_path": posterPath,
+        "production_companies": List<dynamic>.from(productionCompanies.map((x) => x.toJson())),
+        "production_countries": List<dynamic>.from(productionCountries.map((x) => x.toJson())),
+        "release_date": "${releaseDate.year.toString().padLeft(4, '0')}-${releaseDate.month.toString().padLeft(2, '0')}-${releaseDate.day.toString().padLeft(2, '0')}",
+        "revenue": revenue,
+        "runtime": runtime,
+        "softcore": softcore,
+        "spoken_languages": List<dynamic>.from(spokenLanguages.map((x) => x.toJson())),
+        "status": status,
+        "tagline": tagline,
+        "title": title,
+        "video": video,
+        "vote_average": voteAverage,
+        "vote_count": voteCount,
+    };
 }
 
-class Dates {
-  final DateTime maximum;
-  final DateTime minimum;
+class BelongsToCollection {
+    final int id;
+    final String name;
+    final dynamic posterPath;
+    final dynamic backdropPath;
 
-  Dates({required this.maximum, required this.minimum});
+    BelongsToCollection({
+        required this.id,
+        required this.name,
+        required this.posterPath,
+        required this.backdropPath,
+    });
 
-  factory Dates.fromJson(Map<String, dynamic> json) => Dates(
-    maximum: DateTime.parse(json["maximum"]),
-    minimum: DateTime.parse(json["minimum"]),
-  );
+    factory BelongsToCollection.fromJson(Map<String, dynamic> json) => BelongsToCollection(
+        id: json["id"],
+        name: json["name"],
+        posterPath: json["poster_path"],
+        backdropPath: json["backdrop_path"],
+    );
 
-  Map<String, dynamic> toJson() => {
-    "maximum":
-        "${maximum.year.toString().padLeft(4, '0')}-${maximum.month.toString().padLeft(2, '0')}-${maximum.day.toString().padLeft(2, '0')}",
-    "minimum":
-        "${minimum.year.toString().padLeft(4, '0')}-${minimum.month.toString().padLeft(2, '0')}-${minimum.day.toString().padLeft(2, '0')}",
-  };
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "poster_path": posterPath,
+        "backdrop_path": backdropPath,
+    };
 }
 
-class MovieDb {
-  final bool adult;
-  final String backdropPath;
-  final List<String> genreIds;
-  final int id;
-  final String title;
-  final String originalLanguage;
-  final String originalTitle;
-  final String overview;
-  final double popularity;
-  final String posterPath;
-  final DateTime releaseDate;
-  final bool softcore;
-  final bool video;
-  final double voteAverage;
-  final int voteCount;
+class Genre {
+    final int id;
+    final String name;
 
-  MovieDb({
-    required this.adult,
-    required this.backdropPath,
-    required this.genreIds,
-    required this.id,
-    required this.title,
-    required this.originalLanguage,
-    required this.originalTitle,
-    required this.overview,
-    required this.popularity,
-    required this.posterPath,
-    required this.releaseDate,
-    required this.softcore,
-    required this.video,
-    required this.voteAverage,
-    required this.voteCount,
-  });
+    Genre({
+        required this.id,
+        required this.name,
+    });
 
-  factory MovieDb.fromJson(Map<String, dynamic> json) => MovieDb(
-    adult: json["adult"],
-    backdropPath:
-        json["backdrop_path"] ??
-        "https://tse3.mm.bing.net/th/id/OIP.4XNWiHfMEzav9hVuX6A2OQAAAA?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3",
-    genreIds: List<String>.from(json["genre_ids"].map((x) => x.toString())),
-    id: json["id"],
-    title: json["title"],
-    originalLanguage: json["original_language"],
-    originalTitle: json["original_title"],
-    overview: json["overview"],
-    popularity: json["popularity"]?.toDouble(),
-    posterPath: json["poster_path"],
-    releaseDate: DateTime.parse(json["release_date"]),
-    softcore: json["softcore"],
-    video: json["video"],
-    voteAverage: json["vote_average"]?.toDouble(),
-    voteCount: json["vote_count"],
-  );
+    factory Genre.fromJson(Map<String, dynamic> json) => Genre(
+        id: json["id"],
+        name: json["name"],
+    );
 
-  Map<String, dynamic> toJson() => {
-    "adult": adult,
-    "backdrop_path": backdropPath,
-    "genre_ids": List<dynamic>.from(genreIds.map((x) => x)),
-    "id": id,
-    "title": title,
-    "original_language": originalLanguage,
-    "original_title": originalTitle,
-    "overview": overview,
-    "popularity": popularity,
-    "poster_path": posterPath,
-    "release_date":
-        "${releaseDate.year.toString().padLeft(4, '0')}-${releaseDate.month.toString().padLeft(2, '0')}-${releaseDate.day.toString().padLeft(2, '0')}",
-    "softcore": softcore,
-    "video": video,
-    "vote_average": voteAverage,
-    "vote_count": voteCount,
-  };
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+    };
+}
+
+class ProductionCompany {
+    final int id;
+    final String logoPath;
+    final String name;
+    final String originCountry;
+
+    ProductionCompany({
+        required this.id,
+        required this.logoPath,
+        required this.name,
+        required this.originCountry,
+    });
+
+    factory ProductionCompany.fromJson(Map<String, dynamic> json) => ProductionCompany(
+        id: json["id"],
+        logoPath: json["logo_path"],
+        name: json["name"],
+        originCountry: json["origin_country"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "logo_path": logoPath,
+        "name": name,
+        "origin_country": originCountry,
+    };
+}
+
+class ProductionCountry {
+    final String iso31661;
+    final String name;
+
+    ProductionCountry({
+        required this.iso31661,
+        required this.name,
+    });
+
+    factory ProductionCountry.fromJson(Map<String, dynamic> json) => ProductionCountry(
+        iso31661: json["iso_3166_1"],
+        name: json["name"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "iso_3166_1": iso31661,
+        "name": name,
+    };
+}
+
+class SpokenLanguage {
+    final String englishName;
+    final String iso6391;
+    final String name;
+
+    SpokenLanguage({
+        required this.englishName,
+        required this.iso6391,
+        required this.name,
+    });
+
+    factory SpokenLanguage.fromJson(Map<String, dynamic> json) => SpokenLanguage(
+        englishName: json["english_name"],
+        iso6391: json["iso_639_1"],
+        name: json["name"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "english_name": englishName,
+        "iso_639_1": iso6391,
+        "name": name,
+    };
 }

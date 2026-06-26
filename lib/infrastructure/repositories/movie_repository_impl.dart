@@ -20,6 +20,11 @@ class MovieRepositoryImpl extends MoviesRepository {
   }
 
   @override
+  Future<List<Actor>> getActorsByMovie(String movieId) {
+    return datasource.getActorsByMovie(movieId);
+  }
+
+  @override
   Future<List<Movie>> getSimilarMovies(String movieId) {
     return datasource.getSimilarMovies(movieId);
   }

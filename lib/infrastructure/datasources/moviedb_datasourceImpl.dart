@@ -1,8 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:jdpz_movies_app/config/config.dart';
 import 'package:jdpz_movies_app/domain/datasources/movies_datasource.dart';
+import 'package:jdpz_movies_app/domain/entities/actor.dart';
 import 'package:jdpz_movies_app/domain/entities/movie.dart';
+import 'package:jdpz_movies_app/infrastructure/mappers/actor_mapper.dart';
 import 'package:jdpz_movies_app/infrastructure/mappers/movie_mapper.dart';
+import 'package:jdpz_movies_app/infrastructure/models/moviedb/moviedb_credits.dart';
 import 'package:jdpz_movies_app/infrastructure/models/moviedb/moviedb_responce.dart';
 
 class MovieDbDatasourceImpl extends MoviesDatasource {
@@ -15,6 +18,12 @@ class MovieDbDatasourceImpl extends MoviesDatasource {
       },
     ),
   );
+
+  @override
+  Future<List<Actor>> getActorById(String id) {
+    // TODO: implement getActorById
+    throw UnimplementedError();
+  }
 
   @override
   Future<List<Movie>> getNowPlaying({int page = 1}) async {
@@ -42,6 +51,17 @@ class MovieDbDatasourceImpl extends MoviesDatasource {
     final datail = MovieDb.fromJson(response.data);
     final Movie movie = MovieMapper.movieDbToEntity(datail);
     return movie;
+  }
+
+  @override
+  Future<List<Actor>> getActorsByMovie(String movieId) async {
+    final response = await dio.get('/movie/$movieId/credits');
+
+    final credit = MovieDbCredits.fromJson(response.data);
+    List<Actor> actors = credit.cast
+        .map((cast) => ActorMapper.castToEntity(cast))
+        .toList();
+    return actors;
   }
 
   @override
