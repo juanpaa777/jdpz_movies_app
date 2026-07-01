@@ -8,6 +8,6 @@ abstract class MoviesRepository {
   Future<Movie> getMovieById(String id);
   Future<List<Movie>> searchMovies(String query);
   Future<List<Movie>> getSimilarMovies(String movieId);
-  Future<List<Movie>> getYoutubeVideosById(String movieId);
+  Future<List<Video>> getYoutubeVideosById(String movieId);
   Future<List<Actor>> getActorsByMovie(String movieId);
 }

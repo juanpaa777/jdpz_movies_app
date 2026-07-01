@@ -8,6 +8,7 @@ import 'package:jdpz_movies_app/presentation/providers/movies/movie_info_provide
 import 'package:jdpz_movies_app/presentation/screens/movies/movie_raiting.dart';
 import 'package:jdpz_movies_app/presentation/widgets/actors/actors_by_movie.dart';
 import 'package:jdpz_movies_app/presentation/widgets/movies/movie_genres.dart';
+import 'package:jdpz_movies_app/presentation/widgets/movies/video_from_provider.dart';
 
 class MovieScreen extends ConsumerStatefulWidget {
   static const name = 'movie-screen';
@@ -74,8 +75,10 @@ class _MovieDetails extends StatelessWidget {
         ActorsByMovie(movieId: movie.id.toString()),
 
         //todo trailers y videos
+        VideofromMovie(movieId: movie.id.toString()),
 
         //todo peliculas similares
+        SizedBox(height: 80),
       ],
     );
   }
@@ -97,7 +100,17 @@ class _TitleAndOverview extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: Image.network(movie.posterPath, width: size.width * 0.3),
+            child: Image.network(
+              movie.posterPath,
+              width: size.width * 0.3,
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) {
+                  return FadeIn(child: child);
+                }
+                return const Center(child: CircularProgressIndicator());
+              },
+            ),
           ),
           const SizedBox(width: 10),
           SizedBox(

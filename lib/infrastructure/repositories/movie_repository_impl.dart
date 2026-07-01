@@ -40,7 +40,7 @@ class MovieRepositoryImpl extends MoviesRepository {
   }
 
   @override
-  Future<List<Movie>> getYoutubeVideosById(String movieId) {
+  Future<List<Video>> getYoutubeVideosById(String movieId) {
     return datasource.getYoutubeVideosById(movieId);
   }
 

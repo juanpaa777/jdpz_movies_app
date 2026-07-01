@@ -3,10 +3,13 @@ import 'package:jdpz_movies_app/config/config.dart';
 import 'package:jdpz_movies_app/domain/datasources/movies_datasource.dart';
 import 'package:jdpz_movies_app/domain/entities/actor.dart';
 import 'package:jdpz_movies_app/domain/entities/movie.dart';
+import 'package:jdpz_movies_app/domain/entities/video.dart';
 import 'package:jdpz_movies_app/infrastructure/mappers/actor_mapper.dart';
 import 'package:jdpz_movies_app/infrastructure/mappers/movie_mapper.dart';
+import 'package:jdpz_movies_app/infrastructure/mappers/video_mapper.dart';
 import 'package:jdpz_movies_app/infrastructure/models/moviedb/moviedb_credits.dart';
 import 'package:jdpz_movies_app/infrastructure/models/moviedb/moviedb_responce.dart';
+import 'package:jdpz_movies_app/infrastructure/models/moviedb/moviedb_videos_response.dart';
 
 class MovieDbDatasourceImpl extends MoviesDatasource {
   final dio = Dio(
@@ -89,9 +92,17 @@ class MovieDbDatasourceImpl extends MoviesDatasource {
   }
 
   @override
-  Future<List<Movie>> getYoutubeVideosById(String movieId) {
-    // TODO: implement getYoutubeVideosById
-    throw UnimplementedError();
+  Future<List<Video>> getYoutubeVideosById(String movieId) async {
+    final response = await dio.get('/movie/$movieId/videos');
+    final videosResponse = MovieDbVideosResponse.fromJson(response.data);
+    final videos = <Video>[];
+    for (final v in videosResponse.results) {
+      if (v.site == 'YouTube' && v.type == 'Trailer') {
+        videos.add(VideoMapper.movieDbToEntity(v));
+      }
+    }
+
+    return videos;
   }
 
   @override
