@@ -8,7 +8,7 @@ final appRouter = GoRouter(
       path: '/home/:page',
       builder: (context, state) {
         final pageIndex = int.parse(state.pathParameters['page'] ?? '0');
-        return const HomeScreen();
+        return HomeScreen(pageIndex: pageIndex);
       },
       routes: [
         GoRoute(
