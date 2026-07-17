@@ -57,3 +57,4 @@ class _MovieMasonryState extends State<MovieMasonry> {
     );
   }
 }
+
